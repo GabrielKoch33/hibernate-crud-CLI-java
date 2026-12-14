@@ -1,0 +1,58 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Elemento raiz da configuração JPA.
+     A versão 3.2 corresponde ao Jakarta Persistence. -->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <!-- Unidade de persistência: nome utilizado
+         posteriormente no Java para inicializar a JPA. -->
+    <persistence-unit name="economiza-pu" transaction-type="RESOURCE_LOCAL">
+
+        <!-- Implementação da especificação JPA que será utilizada. -->
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Classe que representa uma entidade persistente.
+             Adicione outras classes aqui conforme o projeto crescer. -->
+        <class>com.gabriel.orm.models.Usuario</class>
+        <class>com.gabriel.orm.models.</class>
+        <class>com.gabriel.orm.models.</class>
+        <class>com.gabriel.orm.models.</class>
+        <class>com.gabriel.orm.models.</class>
+        <class>com.gabriel.orm.models.</class>
+        <class>com.gabriel.orm.models.</class>
+        <class>com.gabriel.orm.models.</class>
+
+
+        <!-- Configurações específicas do Hibernate. -->
+        <properties>
+            <!-- Driver JDBC responsável pela comunicação com PostgreSQL. -->
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="org.postgresql.Driver"/>
+            <!-- Endereço do banco de dados. -->
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:postgresql://localhost:5432/economiza"/>
+            <!-- Credenciais do banco. -->
+            <property name="jakarta.persistence.jdbc.user"
+                      value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password"
+                      value="250107gks"/>
+            <!-- Estratégia de geração do esquema.
+                 update: tenta sincronizar as tabelas com as entidades. -->
+            <property name="hibernate.hbm2ddl.auto"
+                      value="update"/>
+            <!-- Exibe os comandos SQL gerados pelo Hibernate no console. -->
+            <property name="hibernate.show_sql"
+                      value="true"/>
+            <!-- Formata o SQL para facilitar a leitura. -->
+            <property name="hibernate.format_sql"
+                      value="true"/>
+        </properties>
+
+    </persistence-unit>
+
+</persistence>
