@@ -27,22 +27,21 @@
         <class>com.gabriel.orm.models.</class>
         <class>com.gabriel.orm.models.</class>
 
-
         <!-- Configurações específicas do Hibernate. -->
         <properties>
             <!-- Driver JDBC responsável pela comunicação com PostgreSQL. -->
             <property name="jakarta.persistence.jdbc.driver"
                       value="org.postgresql.Driver"/>
             <!-- Endereço do banco de dados. -->
+            <!-- Credenciais do banco. -->
             <property name="jakarta.persistence.jdbc.url"
                       value="jdbc:postgresql://localhost:5432/economiza"/>
-            <!-- Credenciais do banco. -->
             <property name="jakarta.persistence.jdbc.user"
                       value="postgres"/>
             <property name="jakarta.persistence.jdbc.password"
                       value="250107gks"/>
             <!-- Estratégia de geração do esquema.
-                 update: tenta sincronizar as tabelas com as entidades. -->
+                 Update: tenta sincronizar as tabelas com as entidades. -->
             <property name="hibernate.hbm2ddl.auto"
                       value="update"/>
             <!-- Exibe os comandos SQL gerados pelo Hibernate no console. -->
@@ -51,6 +50,8 @@
             <!-- Formata o SQL para facilitar a leitura. -->
             <property name="hibernate.format_sql"
                       value="true"/>
+
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
         </properties>
 
     </persistence-unit>
