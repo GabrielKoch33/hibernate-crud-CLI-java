@@ -1,6 +1,6 @@
 package com.gabriel.orm.models;
 
-import com.gabriel.prototype.exceptions.usuario.*;
+import com.gabriel.orm.exceptions.usuario.*;
 import com.gabriel.orm.exceptions.usuario.NomeUsuarioInvalidoException;
 import com.gabriel.orm.exceptions.usuario.SenhaFracaException;
 import com.gabriel.orm.exceptions.usuario.UsernameInvalidoException;
