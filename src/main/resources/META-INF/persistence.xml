@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- Elemento raiz da configuração JPA.
@@ -11,21 +10,21 @@
 
     <!-- Unidade de persistência: nome utilizado
          posteriormente no Java para inicializar a JPA. -->
-    <persistence-unit name="economiza-pu" transaction-type="RESOURCE_LOCAL">
+    <persistence-unit name="academia-pu" transaction-type="RESOURCE_LOCAL">
 
         <!-- Implementação da especificação JPA que será utilizada. -->
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
         <!-- Classe que representa uma entidade persistente.
              Adicione outras classes aqui conforme o projeto crescer. -->
-        <class>com.gabriel.orm.models.Usuario</class>
-        <class>com.gabriel.orm.models.</class>
-        <class>com.gabriel.orm.models.</class>
-        <class>com.gabriel.orm.models.</class>
-        <class>com.gabriel.orm.models.</class>
-        <class>com.gabriel.orm.models.</class>
-        <class>com.gabriel.orm.models.</class>
-        <class>com.gabriel.orm.models.</class>
+        <class>com.gabriel.orm.models.Aluno</class>
+        <class>com.gabriel.orm.models.Exercicio</class>
+        <class>com.gabriel.orm.models.Ficha</class>
+        <class>com.gabriel.orm.models.FichaExercicio</class>
+        <class>com.gabriel.orm.models.HistFichaAluno</class>
+        <class>com.gabriel.orm.models.Musculo</class>
+        <class>com.gabriel.orm.models.Treino</class>
+        <class>com.gabriel.orm.models.TreinoSerie</class>
 
         <!-- Configurações específicas do Hibernate. -->
         <properties>
@@ -35,7 +34,7 @@
             <!-- Endereço do banco de dados. -->
             <!-- Credenciais do banco. -->
             <property name="jakarta.persistence.jdbc.url"
-                      value="jdbc:postgresql://localhost:5432/economiza"/>
+                      value="jdbc:postgresql://localhost:5432/academia"/>
             <property name="jakarta.persistence.jdbc.user"
                       value="postgres"/>
             <property name="jakarta.persistence.jdbc.password"
