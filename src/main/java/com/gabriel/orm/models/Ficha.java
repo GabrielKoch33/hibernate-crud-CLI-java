@@ -1,6 +1,5 @@
-package com.gabriel.orm;
+package com.gabriel.orm.models;
 
-import com.gabriel.orm.models.Aluno;
 import lombok.Getter;
 import lombok.Setter;
 
