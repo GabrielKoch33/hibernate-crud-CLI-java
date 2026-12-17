@@ -1,5 +1,7 @@
-package com.gabriel.orm.models;
+package com.gabriel.orm;
 
+import com.gabriel.orm.models.Exercicio;
+import com.gabriel.orm.models.Treino;
 import lombok.Getter;
 import lombok.Setter;
 
