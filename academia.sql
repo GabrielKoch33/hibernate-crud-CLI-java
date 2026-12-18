@@ -1,6 +1,7 @@
 CREATE TABLE tb_aluno (
     alu_codigo BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    alu_nome   VARCHAR(50) NOT NULL
+    alu_nome   VARCHAR(50) NOT NULL,
+    alu_senha  TEXT NOT nullif()
 );
 
 CREATE TABLE tb_musculo (
