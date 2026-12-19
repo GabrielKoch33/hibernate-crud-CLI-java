@@ -1,22 +1,60 @@
 package com.gabriel.orm.models;
 
+import jakarta.persistence.*;
 import lombok.Getter;
-import lombok.Setter;
 
 @Getter
-@Setter
+@Entity
+@Table(name = "tb_ficha_exercicio")
 public class FichaExercicio {
-    private long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(
+            name = "fic_exc_codigo",
+            unique = true,
+            nullable = false
+    )
+    private Long id;
+
+    // ajustar quando ver relacionamentos
     private Ficha ficha;
+
+    // ajustar quando ver relacionamentos
     private Exercicio exercicio;
+
+    @Column(
+            name = "fic_exc_treino",
+            nullable = false,
+            length = 10
+    )
     private String treino = "A";
+
+    @Column(
+            name = "fic_exc_ordem",
+            nullable = false
+    )
     private short ordemExercicio;
+
+    @Column(
+            name = "fic_exc_series",
+            nullable = false
+    )
     private short series;
+
+    @Column(
+            name = "fic_exc_repeticoes",
+            nullable = false
+    )
     private short repeticoes;
+
+    @Column(
+            name = "fic_exc_tempo_descanso",
+            nullable = false
+    )
     private short tempoDescanso;
 
     public FichaExercicio(
-            long id,
+            Long id,
             Ficha ficha,
             Exercicio exercicio,
             String treino,
@@ -26,14 +64,42 @@ public class FichaExercicio {
             short tempoDescanso
     ) {
         this.id = id;
-        this.ficha = ficha;
-        this.exercicio = exercicio;
-        this.treino = treino;
-        this.ordemExercicio = ordemExercicio;
-        this.series = series;
-        this.repeticoes = repeticoes;
-        this.tempoDescanso = tempoDescanso;
+        setFicha(ficha);
+        setExercicio(exercicio);
+        setTreino(treino);
+        setOrdemExercicio(ordemExercicio);
+        setSeries(series);
+        setRepeticoes(repeticoes);
+        setTempoDescanso(tempoDescanso);
     }
 
     public FichaExercicio() {}
+
+    public void setFicha(Ficha ficha) {
+        this.ficha = ficha;
+    }
+
+    public void setExercicio(Exercicio exercicio) {
+        this.exercicio = exercicio;
+    }
+
+    public void setTreino(String treino) {
+        this.treino = treino;
+    }
+
+    public void setOrdemExercicio(short ordemExercicio) {
+        this.ordemExercicio = ordemExercicio;
+    }
+
+    public void setSeries(short series) {
+        this.series = series;
+    }
+
+    public void setRepeticoes(short repeticoes) {
+        this.repeticoes = repeticoes;
+    }
+
+    public void setTempoDescanso(short tempoDescanso) {
+        this.tempoDescanso = tempoDescanso;
+    }
 }

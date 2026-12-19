@@ -40,9 +40,10 @@
             <property name="jakarta.persistence.jdbc.password"
                       value="250107gks"/>
             <!-- Estratégia de geração do esquema.
-                 Update: tenta sincronizar as tabelas com as entidades. -->
+                 Update: tenta sincronizar as tabelas com as entidades.
+                 None: Não faz alterações no Schema -->
             <property name="hibernate.hbm2ddl.auto"
-                      value="update"/>
+                      value="none"/>
             <!-- Exibe os comandos SQL gerados pelo Hibernate no console. -->
             <property name="hibernate.show_sql"
                       value="true"/>
