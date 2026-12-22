@@ -9,28 +9,17 @@ import lombok.Getter;
 public class Ficha {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(
-            name = "fic_codigo",
-            unique = true,
-            nullable = false
-    )
+    @Column(name = "fic_codigo", unique = true, nullable = false)
     private Long id;
 
     // ajustar quando ver relacionamentos
     @ManyToOne
     private Aluno aluno;
 
-    @Column(
-            name = "fic_divisao",
-            nullable = false,
-            length = 20
-    )
+    @Column(name = "fic_divisao", nullable = false, length = 20)
     private String divisao;
 
-    @Column(
-            name = "fic_frequencia",
-            nullable = false
-    )
+    @Column(name = "fic_frequencia", nullable = false)
     private short frequencia;
 
     public Ficha(Long id, Aluno aluno, String divisao, short frequencia) {

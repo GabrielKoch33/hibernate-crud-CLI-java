@@ -11,11 +11,7 @@ import java.time.LocalDate;
 public class HistFichaAluno {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(
-            name = "hist_fic_codigo",
-            unique = true,
-            nullable = false
-    )
+    @Column(name = "hist_fic_codigo", unique = true, nullable = false)
     private Long id;
 
     // ajustar quando ver relacionamentos
@@ -24,15 +20,10 @@ public class HistFichaAluno {
     // ajustar quando ver relacionamentos
     private Ficha ficha;
 
-    @Column(
-            name = "hist_fic_data_inicio",
-            nullable = false
-    )
+    @Column(name = "hist_fic_data_inicio", nullable = false)
     private LocalDate dataInicio;
 
-    @Column(
-            name = "hist_fic_data_fim"
-    )
+    @Column(name = "hist_fic_data_fim")
     private LocalDate dataFim;
 
     public HistFichaAluno(Long id, Aluno aluno, Ficha ficha, LocalDate dataInicio, LocalDate dataFim) {

@@ -11,11 +11,7 @@ import java.time.LocalDate;
 public class Treino {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(
-            name = "tre_codigo",
-            unique = true,
-            nullable = false
-    )
+    @Column(name = "tre_codigo", unique = true, nullable = false)
     private Long id;
 
     // ajustar quando ver relacionamentos
@@ -24,10 +20,7 @@ public class Treino {
     // ajustar quando ver relacionamentos
     private Ficha ficha;
 
-    @Column(
-            name = "tre_data",
-            nullable = false
-    )
+    @Column(name = "tre_data", nullable = false)
     private LocalDate data;
 
     public Treino(Long id, Aluno aluno, Ficha ficha, LocalDate data) {

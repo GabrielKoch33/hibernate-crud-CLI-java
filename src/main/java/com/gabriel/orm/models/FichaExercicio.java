@@ -9,11 +9,7 @@ import lombok.Getter;
 public class FichaExercicio {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(
-            name = "fic_exc_codigo",
-            unique = true,
-            nullable = false
-    )
+    @Column(name = "fic_exc_codigo", unique = true, nullable = false)
     private Long id;
 
     // ajustar quando ver relacionamentos
@@ -22,35 +18,19 @@ public class FichaExercicio {
     // ajustar quando ver relacionamentos
     private Exercicio exercicio;
 
-    @Column(
-            name = "fic_exc_treino",
-            nullable = false,
-            length = 10
-    )
+    @Column(name = "fic_exc_treino", nullable = false, length = 10)
     private String treino = "A";
 
-    @Column(
-            name = "fic_exc_ordem",
-            nullable = false
-    )
+    @Column(name = "fic_exc_ordem", nullable = false)
     private short ordemExercicio;
 
-    @Column(
-            name = "fic_exc_series",
-            nullable = false
-    )
+    @Column(name = "fic_exc_series", nullable = false)
     private short series;
 
-    @Column(
-            name = "fic_exc_repeticoes",
-            nullable = false
-    )
+    @Column(name = "fic_exc_repeticoes", nullable = false)
     private short repeticoes;
 
-    @Column(
-            name = "fic_exc_tempo_descanso",
-            nullable = false
-    )
+    @Column(name = "fic_exc_tempo_descanso", nullable = false)
     private short tempoDescanso;
 
     public FichaExercicio(

@@ -16,24 +16,13 @@ public class TreinoSerie {
     private Exercicio exercicio;
 
     // compõe a PK: (tre_codigo, exc_codigo, ser_numero)
-    @Column(
-            name = "ser_numero",
-            nullable = false
-    )
+    @Column(name = "ser_numero", nullable = false)
     private short serSequencia;
 
-    @Column(
-            name = "ser_repeticoes",
-            nullable = false
-    )
+    @Column(name = "ser_repeticoes", nullable = false)
     private short repeticoes;
 
-    @Column(
-            name = "ser_peso",
-            nullable = false,
-            precision = 5,
-            scale = 2
-    )
+    @Column(name = "ser_peso", nullable = false, precision = 5, scale = 2)
     private BigDecimal peso;
 
     public TreinoSerie(Treino treino, Exercicio exercicio, short serSequencia, short repeticoes, BigDecimal peso) {

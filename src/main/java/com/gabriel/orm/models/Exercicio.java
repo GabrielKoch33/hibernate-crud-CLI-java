@@ -9,18 +9,10 @@ import lombok.Getter;
 public class Exercicio {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(
-            name = "exc_codigo",
-            unique = true,
-            nullable = false
-    )
+    @Column(name = "exc_codigo", unique = true, nullable = false)
     private Long id;
 
-    @Column(
-            name = "exc_nome",
-            nullable = false,
-            unique = true
-    )
+    @Column(name = "exc_nome", nullable = false, unique = true)
     private String nome;
 
     // ajustar quando ver relacionamentos
