@@ -14,7 +14,7 @@ CREATE TABLE tb_musculo (
 CREATE TABLE tb_exercicios (
     exc_codigo BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     exc_nome   TEXT   NOT NULL UNIQUE,
-    mus_codigo BIGINT NOT NULL REFER ENCES tb_musculo
+    mus_codigo BIGINT NOT NULL REFERENCES tb_musculo
 );
 
 CREATE TABLE tb_ficha (
@@ -41,7 +41,7 @@ CREATE TABLE tb_hist_ficha_aluno (
     alu_codigo           BIGINT NOT NULL,
     fic_codigo           BIGINT NOT NULL,
     hist_fic_data_inicio DATE   NOT NULL, -- date para salvar apenas DD/MM/YYYY
-    hist_fic_data_fim    DATE, -- NULL = ficha ativa
+    hist_fic_data_fim    DATE,            -- NULL = ficha ativa
     FOREIGN KEY (fic_codigo, alu_codigo) REFERENCES tb_ficha (fic_codigo, alu_codigo),
     CHECK (hist_fic_data_fim >= hist_fic_data_inicio)
 );
@@ -61,11 +61,16 @@ CREATE TABLE tb_treino (
 CREATE TABLE tb_treino_serie (
     tre_codigo     BIGINT       NOT NULL REFERENCES tb_treino,
     exc_codigo     BIGINT       NOT NULL REFERENCES tb_exercicios,
-    ser_numero     SMALLINT     NOT NULL,
-    ser_repeticoes SMALLINT     NOT NULL,
-    ser_peso       NUMERIC(5,2) NOT NULL,
+    ser_numero     SMALLINT     NOT NULL DEFAULT 0,
+    ser_repeticoes SMALLINT     NOT NULL DEFAULT 0,
+    ser_peso       NUMERIC(5,2) NOT NULL DEFAULT 0,
     PRIMARY KEY (tre_codigo, exc_codigo, ser_numero)
 );
 
 ALTER TABLE tb_alunos
 ADD CONSTRAINT uq_alu_email UNIQUE (alu_email);
+
+ALTER TABLE tb_treino_serie
+    ALTER COLUMN ser_numero SET DEFAULT 0,
+    ALTER COLUMN ser_repeticoes SET DEFAULT 0,
+    ALTER COLUMN ser_peso SET DEFAULT 0;
