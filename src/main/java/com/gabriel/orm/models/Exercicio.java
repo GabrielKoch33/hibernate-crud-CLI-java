@@ -3,6 +3,8 @@ package com.gabriel.orm.models;
 import jakarta.persistence.*;
 import lombok.Getter;
 
+import java.util.Objects;
+
 @Getter
 @Entity
 @Table(name = "tb_exercicios")
@@ -32,6 +34,24 @@ public class Exercicio {
 
     public void setMusculo(Musculo musculo) {
         this.musculo = musculo;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) return true;
+        if (o == null || o.getClass() != getClass()) return false;
+
+        var exc = (Exercicio) o;
+
+        return Objects.equals(getId(), exc.getId()) &&
+                Objects.equals(getNome(), exc.getNome()) &&
+                Objects.equals(getMusculo().getId(), exc.getMusculo().getId());
+
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, nome, musculo.getId());
     }
 
 }

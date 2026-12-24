@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 @Getter
 @Entity
@@ -42,5 +43,21 @@ public class Treino {
 
     public void setData(LocalDate data) {
         this.data = data;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Treino treino = (Treino) o;
+        return Objects.equals(getId(), treino.getId()) &&
+                Objects.equals(getAluno(), treino.getAluno()) &&
+                Objects.equals(getFicha().getId(), treino.getFicha().getId()) &&
+                Objects.equals(getData(), treino.getData());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId(), getAluno(), getFicha().getId(), getData());
     }
 }

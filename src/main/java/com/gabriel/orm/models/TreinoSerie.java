@@ -9,6 +9,10 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "tb_treino_serie")
 public class TreinoSerie {
+
+    @EmbeddedId
+    private TreinoSerieId id;
+
     // ajustar quando ver relacionamentos (compõe a PK: tre_codigo, exc_codigo, ser_numero)
     private Treino treino;
 

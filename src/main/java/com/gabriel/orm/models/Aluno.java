@@ -24,7 +24,9 @@ public class Aluno {
     @Column(name = "alu_email", unique = true, nullable = false)
     private String email;
 
-    public Aluno() {}
+    public Aluno() {
+
+    }
 
     public Aluno(Long idAluno, String nome,String email, String senha) {
         Objects.requireNonNull(nome);
