@@ -1,5 +1,6 @@
 package com.gabriel.orm.models;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import lombok.Getter;
 import lombok.Setter;
@@ -7,9 +8,6 @@ import lombok.Setter;
 import java.io.Serializable;
 import java.util.Objects;
 
-@Getter
-@Setter
-@Embeddable
 /**
  * Uma das abordagens para mapear chaves compostas de uma tabela, é usar a anotação
  * Embeddable, dessa forma apenas precisamos ter na TreinoSerie um atributo sendo
@@ -19,18 +17,26 @@ import java.util.Objects;
  * atributos representando as chaves de TreinoSerieId (cada um é um int/short/long
  * representando uma FK real, marcados com @Id)
  * **/
+@Getter
+@Setter
+@Embeddable // diz a JPA que essa classe fará parte de outra como atributo
 public class TreinoSerieId implements Serializable {
-    private Treino treino;
-    private Exercicio exercicio;
-    private short serSequencia;
+    @Column(name = "tre_codigo", nullable = false)
+    private Long treinoId;
+
+    @Column(name = "exc_codigo", nullable = false)
+    private Long exercicioId;
+
+    @Column(name = "ser_numero", nullable = false)
+    private short serieNumero;
 
     public TreinoSerieId() {
     }
 
-    public TreinoSerieId(Treino treino, Exercicio exercicio, short serSequencia) {
-        this.treino = treino;
-        this.exercicio = exercicio;
-        this.serSequencia = serSequencia;
+    public TreinoSerieId(Long treino, Long exercicio, short serieNumero) {
+        this.treinoId = treino;
+        this.exercicioId = exercicio;
+        this.serieNumero = serieNumero;
     }
 
     @Override
@@ -38,13 +44,13 @@ public class TreinoSerieId implements Serializable {
         if (o == this) return true;
         if (o == null || getClass() != o.getClass()) return false;
         TreinoSerieId exc = (TreinoSerieId) o;
-        return getSerSequencia() == exc.getSerSequencia() &&
-                Objects.equals(getTreino(), exc.getTreino()) &&
-                Objects.equals(getExercicio().getId(), exc.getExercicio().getId());
+        return getSerieNumero() == exc.getSerieNumero() &&
+                Objects.equals(getTreinoId(), exc.getTreinoId()) &&
+                Objects.equals(getExercicioId(), exc.getExercicioId());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getTreino().getId(), getExercicio().getId(), getSerSequencia());
+        return Objects.hash(treinoId, exercicioId, serieNumero);
     }
 }
