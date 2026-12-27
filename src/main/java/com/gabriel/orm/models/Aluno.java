@@ -55,4 +55,19 @@ public class Aluno {
             throw new IllegalArgumentException();
         this.email = email;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Aluno a = (Aluno) o;
+
+        return Objects.equals(getNome(), a.getNome()) &&
+               Objects.equals(getEmail(), a.getEmail());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getNome(), getEmail());
+    }
 }
