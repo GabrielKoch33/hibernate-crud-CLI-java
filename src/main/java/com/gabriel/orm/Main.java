@@ -23,5 +23,7 @@ public class Main {
             EntityManagerUtil.closeEntityManager(emMain);
         }
         EntityManagerUtil.closeEntityManagerFactory();
+        //Resume with -c (or command below):
+        //agy --conversation=b35ce845-20d5-4a17-88b7-18420fc04e43
     }
 }
