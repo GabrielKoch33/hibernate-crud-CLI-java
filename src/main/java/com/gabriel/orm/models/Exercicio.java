@@ -2,6 +2,7 @@ package com.gabriel.orm.models;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import org.hibernate.proxy.HibernateProxy;
 
 import java.util.Objects;
 
@@ -38,20 +39,25 @@ public class Exercicio {
 
     @Override
     public boolean equals(Object o) {
-        if (o == this) return true;
-        if (o == null || o.getClass() != getClass()) return false;
+        if (this == o) return true;
+        if (o == null) return false;
+        Class<?> oClass = o instanceof HibernateProxy proxy ?
+                proxy.getHibernateLazyInitializer().getPersistentClass() : o.getClass();
 
-        var exc = (Exercicio) o;
+        Class<?> thisClass = this instanceof HibernateProxy proxy ?
+                proxy.getHibernateLazyInitializer().getPersistentClass() : getClass();
 
-        return Objects.equals(getId(), exc.getId()) &&
-                Objects.equals(getNome(), exc.getNome()) &&
-                Objects.equals(getMusculo().getId(), exc.getMusculo().getId());
-
+        if (thisClass != oClass) return false;
+        var other = (Exercicio) o;
+        return getId() != null &&
+                Objects.equals(getId(), other.getId()) &&
+                Objects.equals(getNome(), other.getNome());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, nome, musculo.getId());
+        return this instanceof HibernateProxy proxy ?
+                proxy.getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
     }
 
 }

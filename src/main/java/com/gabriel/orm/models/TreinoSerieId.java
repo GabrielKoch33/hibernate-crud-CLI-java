@@ -43,14 +43,14 @@ public class TreinoSerieId implements Serializable {
     public boolean equals(Object o) {
         if (o == this) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        TreinoSerieId exc = (TreinoSerieId) o;
-        return getSerieNumero() == exc.getSerieNumero() &&
-                Objects.equals(getTreinoId(), exc.getTreinoId()) &&
-                Objects.equals(getExercicioId(), exc.getExercicioId());
+        var exc = (TreinoSerieId) o;
+        return Objects.equals(getTreinoId(), exc.getTreinoId()) &&
+                Objects.equals(getExercicioId(), exc.getExercicioId()) &&
+                Objects.equals(getSerieNumero(), exc.getSerieNumero());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(treinoId, exercicioId, serieNumero);
+        return Objects.hash(getTreinoId(), getExercicioId(), getSerieNumero());
     }
 }

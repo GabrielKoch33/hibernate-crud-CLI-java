@@ -2,8 +2,10 @@ package com.gabriel.orm.models;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import org.hibernate.proxy.HibernateProxy;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 @Getter
 @Entity
@@ -54,6 +56,27 @@ public class TreinoSerie {
     }
 
     public short getSerieNumero() {
-        return id.getSerieNumero();
+        return id != null ? id.getSerieNumero() : 0;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null) return false;
+        Class<?> oClass = o instanceof HibernateProxy proxy ?
+                proxy.getHibernateLazyInitializer().getPersistentClass() : o.getClass();
+
+        Class<?> thisClass = this instanceof HibernateProxy proxy ?
+                proxy.getHibernateLazyInitializer().getPersistentClass() : getClass();
+
+        if (thisClass != oClass) return false;
+        var other = (TreinoSerie) o;
+        return getId() != null && Objects.equals(getId(), other.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return this instanceof HibernateProxy proxy ?
+                proxy.getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
     }
 }

@@ -67,7 +67,7 @@ CREATE TABLE tb_treino_serie (
     PRIMARY KEY (tre_codigo, exc_codigo, ser_numero)
 );
 
-ALTER TABLE tb_alunos
+ALTER TABLE tb_aluno
 ADD CONSTRAINT uq_alu_email UNIQUE (alu_email);
 
 ALTER TABLE tb_treino_serie

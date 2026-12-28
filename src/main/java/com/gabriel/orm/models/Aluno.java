@@ -2,6 +2,7 @@ package com.gabriel.orm.models;
 
 import jakarta.persistence.*;
 import lombok.Getter;
+import org.hibernate.proxy.HibernateProxy;
 
 import java.util.List;
 import java.util.Objects;
@@ -59,15 +60,21 @@ public class Aluno {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Aluno a = (Aluno) o;
+        if (o == null) return false;
+        Class<?> oClass = o instanceof HibernateProxy proxy ?
+                proxy.getHibernateLazyInitializer().getPersistentClass() : o.getClass();
 
-        return Objects.equals(getNome(), a.getNome()) &&
-               Objects.equals(getEmail(), a.getEmail());
+        Class<?> thisClass = this instanceof HibernateProxy proxy ?
+                proxy.getHibernateLazyInitializer().getPersistentClass() : getClass();
+
+        if (thisClass != oClass) return false;
+        var other = (Aluno) o;
+        return getId() != null && Objects.equals(getId(), other.getId());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getNome(), getEmail());
+        return this instanceof HibernateProxy proxy ?
+                proxy.getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
     }
 }

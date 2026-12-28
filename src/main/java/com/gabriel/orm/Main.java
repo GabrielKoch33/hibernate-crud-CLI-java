@@ -23,6 +23,5 @@ public class Main {
             EntityManagerUtil.closeEntityManager(emMain);
         }
         EntityManagerUtil.closeEntityManagerFactory();
-        //agy --conversation=efa3bee1-a4d7-45ec-885c-8f620b0252f2
     }
 }
