@@ -12,21 +12,23 @@ import java.util.Objects;
 @Table(name = "tb_treino_serie")
 public class TreinoSerie {
 
-    @EmbeddedId
+    @EmbeddedId // Usa uma classe @Embeddable para ser PK composta da entidade
     private TreinoSerieId id;
 
-    // ajustar quando ver relacionamentos (compõe a PK: tre_codigo, exc_codigo, ser_numero)
-    @MapsId("treinoId")
+    @MapsId("treinoId") // Sincroniza a FK com o campo treinoId dentro de TreinoSerieId (evita coluna duplicada)
+    @ManyToOne
+    @JoinColumn(name = "tre_codigo")
     private Treino treino;
 
-    // ajustar quando ver relacionamentos (compõe a PK: tre_codigo, exc_codigo, ser_numero)
-    @MapsId("exercicioId")
+    @MapsId("exercicioId") // Sincroniza a FK com o campo exercicioId dentro de TreinoSerieId
+    @ManyToOne
+    @JoinColumn(name = "exc_codigo")
     private Exercicio exercicio;
 
     @Column(name = "ser_repeticoes", nullable = false)
     private short repeticoes;
 
-    @Column(name = "ser_peso", nullable = false, precision = 5, scale = 2)
+    @Column(name = "ser_peso", nullable = false, precision = 5, scale = 2) // precision: total de dígitos; scale: casas decimais
     private BigDecimal peso;
 
     public TreinoSerie(TreinoSerieId id, Treino treino, Exercicio exercicio, short repeticoes, BigDecimal peso) {

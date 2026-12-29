@@ -15,10 +15,12 @@ public class FichaExercicio {
     @Column(name = "fic_exc_codigo", unique = true, nullable = false)
     private Long id;
 
-    // ajustar quando ver relacionamentos
+    @ManyToOne
+    @JoinColumn(name = "fic_codigo")
     private Ficha ficha;
 
-    // ajustar quando ver relacionamentos
+    @ManyToOne
+    @JoinColumn(name = "exc_codigo")
     private Exercicio exercicio;
 
     @Column(name = "fic_exc_treino", nullable = false, length = 10)

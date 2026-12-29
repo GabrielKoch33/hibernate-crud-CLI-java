@@ -16,10 +16,12 @@ public class HistFichaAluno {
     @Column(name = "hist_fic_codigo", unique = true, nullable = false)
     private Long id;
 
-    // ajustar quando ver relacionamentos
+    @ManyToOne
+    @JoinColumn(name = "alu_codigo")
     private Aluno aluno;
 
-    // ajustar quando ver relacionamentos
+    @ManyToOne
+    @JoinColumn(name = "fic_codigo")
     private Ficha ficha;
 
     @Column(name = "hist_fic_data_inicio", nullable = false)

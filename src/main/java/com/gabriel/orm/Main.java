@@ -1,9 +1,7 @@
 package com.gabriel.orm;
 
-import com.gabriel.orm.models.Aluno;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
+
 
 public class Main {
     public static void main(String[] args) {
@@ -24,6 +22,6 @@ public class Main {
         }
         EntityManagerUtil.closeEntityManagerFactory();
         //Resume with -c (or command below):
-        //agy --conversation=b35ce845-20d5-4a17-88b7-18420fc04e43
+        //
     }
 }

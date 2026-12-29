@@ -21,6 +21,7 @@ import java.util.Objects;
 @Setter
 @Embeddable // diz a JPA que essa classe fará parte de outra como atributo
 public class TreinoSerieId implements Serializable {
+
     @Column(name = "tre_codigo", nullable = false)
     private Long treinoId;
 

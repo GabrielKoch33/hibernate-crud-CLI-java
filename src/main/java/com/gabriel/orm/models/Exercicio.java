@@ -18,7 +18,8 @@ public class Exercicio {
     @Column(name = "exc_nome", nullable = false, unique = true)
     private String nome;
 
-    // ajustar quando ver relacionamentos
+    @ManyToOne
+    @JoinColumn(name = "mus_codigo")
     private Musculo musculo;
 
     public Exercicio() {}

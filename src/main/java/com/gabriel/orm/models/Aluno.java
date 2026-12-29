@@ -4,19 +4,20 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import org.hibernate.proxy.HibernateProxy;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 @Getter
-@Entity // Indica que os objetos dessa classe podem ser persistidos no banco de dados
-@Table (name = "tb_aluno")
+@Entity                   // Indica que a classe é possível persistir no banco (entidade JPA)
+@Table(name = "tb_aluno") // Define o nome da tabela mapeada (padrão: nome da classe)
 public class Aluno {
-    @Id                                                 // define que esse atributo representa uma PK
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // define como ela é gerada, identity o id é gerenciado pelo banco
-    @Column(name = "alu_codigo", nullable = false, unique = true) // nullable: padrão true; unique: padrão false
+    @Id                                                           // Define o atributo como Primary Key (PK)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)           // ID gerado pelo banco (autoincremento/identity)
+    @Column(name = "alu_codigo", nullable = false, unique = true) // Mapeia a coluna; nullable: padrão true; unique: padrão false
     private Long id;
 
-    @Column(name = "alu_nome", nullable = false, length = 50) // length representa o varchar
+    @Column(name = "alu_nome", nullable = false, length = 50) // length define o tamanho do VARCHAR
     private String nome;
 
     @Column(name = "alu_senha", nullable = false)
@@ -24,6 +25,9 @@ public class Aluno {
 
     @Column(name = "alu_email", unique = true, nullable = false)
     private String email;
+
+    @OneToMany(mappedBy = "aluno") // Lado inverso (1:N); aponta para o atributo dono em Ficha e evita tabela intermediária gerada pelo Hibernate(aluno_ficha)
+    private List<Ficha> fichas = new ArrayList<>();
 
     public Aluno() {
 

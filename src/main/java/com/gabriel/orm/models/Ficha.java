@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import org.hibernate.proxy.HibernateProxy;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Getter
@@ -15,8 +17,8 @@ public class Ficha {
     @Column(name = "fic_codigo", unique = true, nullable = false)
     private Long id;
 
-    // ajustar quando ver relacionamentos
-    @ManyToOne
+    @ManyToOne                       // Lado dono (N:1): muitas fichas pertencem a um aluno (atenção: default é EAGER)
+    @JoinColumn(name = "alu_codigo") // Nome exato da coluna FK em tb_ficha (sem name, o JPA gera aluno_alu_codigo)
     private Aluno aluno;
 
     @Column(name = "fic_divisao", nullable = false, length = 20)
@@ -24,6 +26,9 @@ public class Ficha {
 
     @Column(name = "fic_frequencia", nullable = false)
     private short frequencia;
+
+    @OneToMany(mappedBy = "ficha")
+    private List<FichaExercicio> fichaExercicios = new ArrayList<>();
 
     public Ficha(Long id, Aluno aluno, String divisao, short frequencia) {
         this.id = id;
