@@ -54,8 +54,7 @@ public class Exercicio {
         if (thisClass != oClass) return false;
         var other = (Exercicio) o;
         return getId() != null &&
-                Objects.equals(getId(), other.getId()) &&
-                Objects.equals(getNome(), other.getNome());
+                Objects.equals(getId(), other.getId());
     }
 
     @Override
