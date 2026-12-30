@@ -16,13 +16,19 @@ public class TreinoSerie {
     private TreinoSerieId id;
 
     @MapsId("treinoId") // Sincroniza a FK com o campo treinoId dentro de TreinoSerieId (evita coluna duplicada)
-    @ManyToOne
-    @JoinColumn(name = "tre_codigo")
+    @ManyToOne(
+            fetch = FetchType.LAZY,
+            optional = false
+    )
+    @JoinColumn(name = "tre_codigo", nullable = false)
     private Treino treino;
 
     @MapsId("exercicioId") // Sincroniza a FK com o campo exercicioId dentro de TreinoSerieId
-    @ManyToOne
-    @JoinColumn(name = "exc_codigo")
+    @ManyToOne(
+            fetch = FetchType.LAZY,
+            optional = false
+    )
+    @JoinColumn(name = "exc_codigo", nullable = false)
     private Exercicio exercicio;
 
     @Column(name = "ser_repeticoes", nullable = false)

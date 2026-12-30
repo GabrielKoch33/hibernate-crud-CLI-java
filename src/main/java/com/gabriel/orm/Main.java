@@ -21,7 +21,5 @@ public class Main {
             EntityManagerUtil.closeEntityManager(emMain);
         }
         EntityManagerUtil.closeEntityManagerFactory();
-        //Resume with -c (or command below):
-        //
     }
 }

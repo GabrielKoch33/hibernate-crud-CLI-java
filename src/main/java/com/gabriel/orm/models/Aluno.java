@@ -26,8 +26,21 @@ public class Aluno {
     @Column(name = "alu_email", unique = true, nullable = false)
     private String email;
 
-    @OneToMany(mappedBy = "aluno") // Lado inverso (1:N); aponta para o atributo dono em Ficha e evita tabela intermediária gerada pelo Hibernate(aluno_ficha)
+    @OneToMany(
+            mappedBy = "aluno",        // Lado inverso (1); aponta para o atributo aluno em Ficha; evita tabela intermediária gerada pelo Hibernate(aluno_ficha)
+            fetch = FetchType.LAZY,    // Evita carregar todas as fichas sempre que buscar um aluno
+            cascade = CascadeType.ALL, // Regra do sistema: apagar o aluno também apaga suas fichas (cuidado: ALL inclui REMOVE!)
+            orphanRemoval = true       // Ao remover uma ficha desta lista, o JPA remove a mesma do banco (sem apagar o histórico, pois Ficha não cascateia REMOVE para HistFichaAluno)
+    )
     private List<Ficha> fichas = new ArrayList<>();
+
+    @OneToMany(
+            mappedBy = "aluno",        // Lado inverso (1); aponta para o atributo aluno em HistFichaAluno
+            fetch = FetchType.LAZY,
+            cascade = CascadeType.ALL, // Regra do sistema: apagar o aluno também apaga todo o histórico dele (espelha ON DELETE CASCADE em alu_codigo)
+            orphanRemoval = true       // Remove o registro do banco se for retirado desta coleção
+    )
+    private List<HistFichaAluno> historicos = new ArrayList<>();
 
     public Aluno() {
 

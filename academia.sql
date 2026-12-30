@@ -14,7 +14,7 @@ CREATE TABLE tb_musculo (
 CREATE TABLE tb_exercicios (
     exc_codigo BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     exc_nome   TEXT   NOT NULL UNIQUE,
-    mus_codigo BIGINT NOT NULL,
+    mus_codigo BIGINT,        -- NULL permitido: se o músculo for apagado, o exercício permanece sem vínculo (ON DELETE SET NULL)
     CONSTRAINT fk_exercicios_musculo
         FOREIGN KEY (mus_codigo) REFERENCES tb_musculo (mus_codigo)
         ON DELETE SET NULL
@@ -55,12 +55,18 @@ CREATE TABLE tb_ficha_exercicio (
 CREATE TABLE tb_hist_ficha_aluno (
     hist_fic_codigo      BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     alu_codigo           BIGINT NOT NULL,
-    fic_codigo           BIGINT NOT NULL,
-    hist_fic_data_inicio DATE   NOT NULL, -- date para salvar apenas DD/MM/YYYY
+    fic_codigo           BIGINT,          -- NULL permitido: se a ficha for apagada, o histórico permanece sem vínculo com ela
+    hist_fic_data_inicio DATE NOT NULL,   -- date para salvar apenas DD/MM/YYYY
     hist_fic_data_fim    DATE,            -- NULL = ficha ativa
-    CONSTRAINT fk_hist_ficha_aluno_ficha
-        FOREIGN KEY (fic_codigo, alu_codigo) REFERENCES tb_ficha (fic_codigo, alu_codigo)
+    -- 1) Apagar o aluno apaga todo o histórico dele
+    CONSTRAINT fk_hist_ficha_aluno_aluno
+        FOREIGN KEY (alu_codigo) REFERENCES tb_aluno (alu_codigo)
         ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    -- 2) Apagar a ficha NÃO apaga o histórico; apenas zera fic_codigo
+    CONSTRAINT fk_hist_ficha_aluno_ficha
+        FOREIGN KEY (fic_codigo) REFERENCES tb_ficha (fic_codigo)
+        ON DELETE SET NULL
         ON UPDATE CASCADE,
     CHECK (hist_fic_data_fim >= hist_fic_data_inicio)
 );
@@ -73,7 +79,7 @@ CREATE UNIQUE INDEX uq_ficha_ativa
 CREATE TABLE tb_treino (
     tre_codigo BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     alu_codigo BIGINT NOT NULL,
-    fic_codigo BIGINT NOT NULL, -- pode ser a de um amigo
+    fic_codigo BIGINT,        -- pode ser a de um amigo; NULL permitido se a ficha for apagada (ON DELETE SET NULL)
     tre_data   DATE   NOT NULL,
     CONSTRAINT fk_treino_aluno
         FOREIGN KEY (alu_codigo) REFERENCES tb_aluno (alu_codigo)

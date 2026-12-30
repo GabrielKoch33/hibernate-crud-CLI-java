@@ -16,12 +16,18 @@ public class HistFichaAluno {
     @Column(name = "hist_fic_codigo", unique = true, nullable = false)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "alu_codigo")
+    @ManyToOne(
+            fetch = FetchType.LAZY,
+            optional = false // O histórico nunca existe sem aluno (ao apagar o aluno, o histórico some via CASCADE)
+    )
+    @JoinColumn(name = "alu_codigo", nullable = false)
     private Aluno aluno;
 
-    @ManyToOne
-    @JoinColumn(name = "fic_codigo")
+    @ManyToOne(
+            fetch = FetchType.LAZY,
+            optional = true // Permite null: ao apagar uma ficha, o histórico é preservado com fic_codigo = NULL (ON DELETE SET NULL)
+    )
+    @JoinColumn(name = "fic_codigo", nullable = true)
     private Ficha ficha;
 
     @Column(name = "hist_fic_data_inicio", nullable = false)

@@ -43,7 +43,7 @@
                  Update: tenta sincronizar as tabelas com as entidades.
                  None: Não faz alterações no Schema -->
             <property name="hibernate.hbm2ddl.auto"
-                      value="none"/>
+                      value="validate"/>
             <!-- Exibe os comandos SQL gerados pelo Hibernate no console. -->
             <property name="hibernate.show_sql"
                       value="true"/>

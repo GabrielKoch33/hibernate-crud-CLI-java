@@ -17,8 +17,11 @@ public class Ficha {
     @Column(name = "fic_codigo", unique = true, nullable = false)
     private Long id;
 
-    @ManyToOne                       // Lado dono (N:1): muitas fichas pertencem a um aluno (atenção: default é EAGER)
-    @JoinColumn(name = "alu_codigo") // Nome exato da coluna FK em tb_ficha (sem name, o JPA gera aluno_alu_codigo)
+    @ManyToOne( // Lado dono (N:1): muitas fichas pertencem a um aluno (atenção: default é EAGER)
+            fetch = FetchType.EAGER,
+            optional = false
+    )
+    @JoinColumn(name = "alu_codigo", nullable = false) // Nome exato da coluna FK em tb_ficha (sem name, o JPA gera aluno_alu_codigo)
     private Aluno aluno;
 
     @Column(name = "fic_divisao", nullable = false, length = 20)
@@ -27,7 +30,10 @@ public class Ficha {
     @Column(name = "fic_frequencia", nullable = false)
     private short frequencia;
 
-    @OneToMany(mappedBy = "ficha")
+    @OneToMany(
+            mappedBy = "ficha",
+            fetch = FetchType.LAZY
+    )
     private List<FichaExercicio> fichaExercicios = new ArrayList<>();
 
     public Ficha(Long id, Aluno aluno, String divisao, short frequencia) {

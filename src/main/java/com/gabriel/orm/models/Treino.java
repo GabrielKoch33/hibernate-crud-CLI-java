@@ -16,12 +16,18 @@ public class Treino {
     @Column(name = "tre_codigo", unique = true, nullable = false)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "alu_codigo")
+    @ManyToOne(
+            fetch = FetchType.LAZY,
+            optional = false
+    )
+    @JoinColumn(name = "alu_codigo", nullable = false)
     private Aluno aluno;
 
-    @ManyToOne
-    @JoinColumn(name = "fic_codigo")
+    @ManyToOne(
+            fetch = FetchType.LAZY,
+            optional = true // Permite null: se a ficha for apagada, o treino permanece (ON DELETE SET NULL)
+    )
+    @JoinColumn(name = "fic_codigo", nullable = true)
     private Ficha ficha;
 
     @Column(name = "tre_data", nullable = false)

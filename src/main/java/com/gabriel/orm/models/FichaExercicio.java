@@ -15,12 +15,18 @@ public class FichaExercicio {
     @Column(name = "fic_exc_codigo", unique = true, nullable = false)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "fic_codigo")
+    @ManyToOne(
+            fetch = FetchType.LAZY,
+            optional = false
+    )
+    @JoinColumn(name = "fic_codigo", nullable = false)
     private Ficha ficha;
 
-    @ManyToOne
-    @JoinColumn(name = "exc_codigo")
+    @ManyToOne(
+            fetch = FetchType.LAZY,
+            optional = false
+    )
+    @JoinColumn(name = "exc_codigo", nullable = false)
     private Exercicio exercicio;
 
     @Column(name = "fic_exc_treino", nullable = false, length = 10)

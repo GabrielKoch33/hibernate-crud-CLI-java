@@ -18,8 +18,11 @@ public class Exercicio {
     @Column(name = "exc_nome", nullable = false, unique = true)
     private String nome;
 
-    @ManyToOne
-    @JoinColumn(name = "mus_codigo")
+    @ManyToOne(
+            fetch = FetchType.LAZY, // em histórico ficha, não é interessante ter exercícios carregados
+            optional = true         // Permite null: se o músculo for apagado, o exercício permanece (ON DELETE SET NULL)
+    )
+    @JoinColumn(name = "mus_codigo", nullable = true)
     private Musculo musculo;
 
     public Exercicio() {}
