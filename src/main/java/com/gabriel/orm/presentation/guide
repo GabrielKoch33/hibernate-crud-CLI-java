@@ -1,0 +1,30 @@
+aluno:
+    - logar
+    - cadastrar
+    - atualizar dados
+
+ficha:
+    - ver minhas fichas
+    - ver ficha atual (mostra os exercicios com seus dados de ordem, reps, series etc)
+    - alterar ficha atual
+    - consultar historico de ficha
+    - vincular exercicio a ficha atual
+    - ver fichas usadas no perido (informa um intervalo)
+
+musculos e exercicios:
+    - cadastrar exerecicio
+    - apagar exercicio
+    - alterar exercicio
+    - cadastrar musculo
+    - apagar musculo
+    - alterar musculo
+
+treino (e treino serie de forma implicita):
+    - lançar treino (**isso cadastra um dia de treino)
+    - excluir dia de treino
+    - alterar ficha usada (**nesse campo é permitido usar uma ficha que n é sua)
+    - -- -
+    - anotar dados exercicio
+    - alterar dados exercicio
+    - excluir dados exercicio feito
+    - analisar evolução de carga por exercicio

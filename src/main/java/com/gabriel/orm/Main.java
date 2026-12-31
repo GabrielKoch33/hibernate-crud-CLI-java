@@ -16,6 +16,7 @@ public class Main {
         }
         catch (Exception e) {
             EntityManagerUtil.rollbackTransaction(emMain);
+            e.printStackTrace();
         }
         finally {
             EntityManagerUtil.closeEntityManager(emMain);

@@ -1,0 +1,178 @@
+package com.gabriel.orm.presentation;
+
+import java.util.List;
+
+/**
+ * Renderizador de tabelas Unicode com suporte a carregamento paginado sob demanda.
+ */
+public final class TabelaPaginada {
+
+    public static final int TAMANHO_PAGINA_PADRAO = 10;
+    private static final int LARGURA_MAXIMA_COLUNA = 32;
+
+    /**
+     * Resultado de uma página carregada sob demanda (compatível com setFirstResult/setMaxResults da JPA).
+     */
+    public record Pagina(List<String[]> linhas, long totalRegistros) {
+    }
+
+    /**
+     * Função de carregamento sob demanda por página (base 0).
+     */
+    @FunctionalInterface
+    public interface CarregadorPagina {
+        Pagina carregar(int numeroPagina, int tamanhoPagina);
+    }
+
+    private TabelaPaginada() {
+    }
+
+    public static void exibir(ConsoleIO io, String[] cabecalhos, List<String[]> linhas) {
+        if (linhas == null || linhas.isEmpty()) {
+            io.info("Nenhum registro encontrado.");
+            return;
+        }
+
+        int colunas = cabecalhos.length;
+        int[] larguras = calcularLarguras(cabecalhos, linhas, colunas);
+
+        System.out.println(Ansi.aplicar(linhaHorizontal("┌", "┬", "┐", larguras), Ansi.GRAY));
+        System.out.println(formatarLinha(cabecalhos, larguras, true));
+        System.out.println(Ansi.aplicar(linhaHorizontal("├", "┼", "┤", larguras), Ansi.GRAY));
+        for (String[] linha : linhas) {
+            System.out.println(formatarLinha(linha, larguras, false));
+        }
+        System.out.println(Ansi.aplicar(linhaHorizontal("└", "┴", "┘", larguras), Ansi.GRAY));
+    }
+
+    public static void exibirPaginado(
+            ConsoleIO io,
+            String titulo,
+            String[] cabecalhos,
+            CarregadorPagina carregador
+    ) {
+        exibirPaginado(io, titulo, cabecalhos, TAMANHO_PAGINA_PADRAO, carregador);
+    }
+
+    public static void exibirPaginado(
+            ConsoleIO io,
+            String titulo,
+            String[] cabecalhos,
+            int tamanhoPagina,
+            CarregadorPagina carregador
+    ) {
+        int paginaAtual = 0;
+
+        while (true) {
+            Pagina pagina = carregador.carregar(paginaAtual, tamanhoPagina);
+            long totalRegistros = Math.max(0, pagina.totalRegistros());
+            int totalPaginas = Math.max(1, (int) Math.ceil((double) totalRegistros / tamanhoPagina));
+
+            if (paginaAtual >= totalPaginas) {
+                paginaAtual = totalPaginas - 1;
+                pagina = carregador.carregar(paginaAtual, tamanhoPagina);
+            }
+
+            io.limparTela();
+            io.exibirCabecalho(
+                    titulo,
+                    String.format("Página %d de %d  •  Total: %d registro(s)",
+                            paginaAtual + 1, totalPaginas, totalRegistros)
+            );
+
+            exibir(io, cabecalhos, pagina.linhas());
+            System.out.println();
+
+            boolean temProxima = paginaAtual + 1 < totalPaginas;
+            boolean temAnterior = paginaAtual > 0;
+
+            if (temProxima) {
+                io.exibirOpcao(1, "Próxima página");
+            } else {
+                System.out.println(Ansi.aplicar(" [1] Próxima página (indisponível)", Ansi.DIM, Ansi.GRAY));
+            }
+
+            if (temAnterior) {
+                io.exibirOpcao(2, "Página anterior");
+            } else {
+                System.out.println(Ansi.aplicar(" [2] Página anterior (indisponível)", Ansi.DIM, Ansi.GRAY));
+            }
+
+            io.exibirOpcaoSaida(0, "Voltar");
+
+            int opcao = io.lerOpcao(0, 2);
+            switch (opcao) {
+                case 1 -> {
+                    if (temProxima) {
+                        paginaAtual++;
+                    } else {
+                        io.aviso("Você já está na última página.");
+                        io.pausar();
+                    }
+                }
+                case 2 -> {
+                    if (temAnterior) {
+                        paginaAtual--;
+                    } else {
+                        io.aviso("Você já está na primeira página.");
+                        io.pausar();
+                    }
+                }
+                case 0 -> {
+                    return;
+                }
+            }
+        }
+    }
+
+    private static int[] calcularLarguras(String[] cabecalhos, List<String[]> linhas, int colunas) {
+        int[] larguras = new int[colunas];
+        for (int i = 0; i < colunas; i++) {
+            larguras[i] = Math.min(LARGURA_MAXIMA_COLUNA, tamanhoVisivel(cabecalhos[i]));
+        }
+        for (String[] linha : linhas) {
+            for (int i = 0; i < colunas && i < linha.length; i++) {
+                int len = Math.min(LARGURA_MAXIMA_COLUNA, tamanhoVisivel(linha[i]));
+                if (len > larguras[i]) {
+                    larguras[i] = len;
+                }
+            }
+        }
+        return larguras;
+    }
+
+    private static String linhaHorizontal(String esquerda, String meio, String direita, int[] larguras) {
+        StringBuilder sb = new StringBuilder(esquerda);
+        for (int i = 0; i < larguras.length; i++) {
+            sb.append("─".repeat(larguras[i] + 2));
+            sb.append(i < larguras.length - 1 ? meio : direita);
+        }
+        return sb.toString();
+    }
+
+    private static String formatarLinha(String[] valores, int[] larguras, boolean cabecalho) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(Ansi.aplicar("│", Ansi.GRAY));
+        for (int i = 0; i < larguras.length; i++) {
+            String bruto = (i < valores.length && valores[i] != null) ? valores[i] : "";
+            String ajustado = truncarEPreencher(bruto, larguras[i]);
+            String celula = cabecalho
+                    ? Ansi.aplicar(ajustado, Ansi.BOLD, Ansi.CYAN)
+                    : ajustado;
+            sb.append(" ").append(celula).append(" ").append(Ansi.aplicar("│", Ansi.GRAY));
+        }
+        return sb.toString();
+    }
+
+    private static int tamanhoVisivel(String texto) {
+        return Ansi.removerCodigos(texto).length();
+    }
+
+    private static String truncarEPreencher(String texto, int largura) {
+        String limpo = Ansi.removerCodigos(texto);
+        if (limpo.length() > largura) {
+            limpo = limpo.substring(0, Math.max(0, largura - 1)) + "…";
+        }
+        return limpo + " ".repeat(largura - limpo.length());
+    }
+}

@@ -14,6 +14,8 @@ public class EntityManagerUtil {
 
     private static EntityManagerFactory emf;
 
+    private EntityManagerUtil() {}
+
     private static EntityManagerFactory getEntityManagerFactory() {
         if (emf == null) {
             emf = Persistence.createEntityManagerFactory(PERSISTENCE_UNIT);
