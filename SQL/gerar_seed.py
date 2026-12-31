@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera o seed.sql de tb_musculo e tb_exercicios.
 
-Uso: python3 gerar_seed.py [exercises.json] [pt-BR.json] [--so-traduzidos]
+Uso: python3 gerar_seed.py exercises.json pt-BR.json --so-traduzidos
 """
 import json
 import sys
