@@ -12,7 +12,10 @@ public class MenuAcesso {
     private final MenuPrincipal menuPrincipal;
 
     public MenuAcesso() {
-        this(new ConsoleIO(new Scanner(System.in)), new SessaoUsuario());
+        this(
+             new ConsoleIO(new Scanner(System.in)),
+             new SessaoUsuario()
+        );
     }
 
     public MenuAcesso(ConsoleIO io, SessaoUsuario sessao) {

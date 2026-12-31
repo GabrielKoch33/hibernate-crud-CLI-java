@@ -37,10 +37,10 @@ public final class TabelaPaginada {
         int[] larguras = calcularLarguras(cabecalhos, linhas, colunas);
 
         System.out.println(Ansi.aplicar(linhaHorizontal("┌", "┬", "┐", larguras), Ansi.GRAY));
-        System.out.println(formatarLinha(cabecalhos, larguras, true));
+        System.out.println(formatarLinha(cabecalhos, cabecalhos, larguras, true));
         System.out.println(Ansi.aplicar(linhaHorizontal("├", "┼", "┤", larguras), Ansi.GRAY));
         for (String[] linha : linhas) {
-            System.out.println(formatarLinha(linha, larguras, false));
+            System.out.println(formatarLinha(cabecalhos, linha, larguras, false));
         }
         System.out.println(Ansi.aplicar(linhaHorizontal("└", "┴", "┘", larguras), Ansi.GRAY));
     }
@@ -150,15 +150,14 @@ public final class TabelaPaginada {
         return sb.toString();
     }
 
-    private static String formatarLinha(String[] valores, int[] larguras, boolean cabecalho) {
+    private static String formatarLinha(String[] cabecalhos, String[] valores, int[] larguras, boolean cabecalho) {
         StringBuilder sb = new StringBuilder();
         sb.append(Ansi.aplicar("│", Ansi.GRAY));
         for (int i = 0; i < larguras.length; i++) {
             String bruto = (i < valores.length && valores[i] != null) ? valores[i] : "";
-            String ajustado = truncarEPreencher(bruto, larguras[i]);
             String celula = cabecalho
-                    ? Ansi.aplicar(ajustado, Ansi.BOLD, Ansi.CYAN)
-                    : ajustado;
+                    ? Ansi.aplicar(truncarEPreencher(bruto, larguras[i]), Ansi.BOLD, Ansi.CYAN)
+                    : formatarCelula(cabecalhos[i], bruto, larguras[i]);
             sb.append(" ").append(celula).append(" ").append(Ansi.aplicar("│", Ansi.GRAY));
         }
         return sb.toString();
@@ -174,5 +173,39 @@ public final class TabelaPaginada {
             limpo = limpo.substring(0, Math.max(0, largura - 1)) + "…";
         }
         return limpo + " ".repeat(largura - limpo.length());
+    }
+
+    /**
+     * Ajusta a célula à largura da coluna e aplica a cor. Cores já presentes no valor são mantidas;
+     * caso contrário, a cor é escolhida pelo nome da coluna.
+     */
+    private static String formatarCelula(String coluna, String valor, int largura) {
+        int visivel = tamanhoVisivel(valor);
+        boolean jaColorido = !Ansi.removerCodigos(valor).equals(valor);
+        if (jaColorido && visivel <= largura) {
+            return valor + " ".repeat(largura - visivel);
+        }
+
+        String ajustado = truncarEPreencher(valor, largura);
+        String cor = corPara(coluna, Ansi.removerCodigos(valor).trim());
+        return cor == null ? ajustado : Ansi.aplicar(ajustado, cor);
+    }
+
+    private static String corPara(String coluna, String valor) {
+        if (coluna.startsWith("ID")) {
+            return Ansi.GRAY;
+        }
+        return switch (coluna) {
+            case "Status" -> valor.equalsIgnoreCase("Ativa") ? Ansi.GREEN : Ansi.GRAY;
+            case "Variação" -> {
+                if (valor.startsWith("+")) {
+                    yield Ansi.GREEN;
+                }
+                // "-" sozinho significa sem comparação
+                yield valor.startsWith("-") && valor.length() > 1 ? Ansi.RED : Ansi.GRAY;
+            }
+            case "Carga (kg)" -> Ansi.YELLOW;
+            default -> null;
+        };
     }
 }

@@ -51,7 +51,7 @@ public class MenuAluno {
                 aluno.getEmail()
         };
 
-        TabelaPaginada.exibir(io, cabecalhos, List.of(linha));
+        TabelaPaginada.exibir(io, cabecalhos, List.<String[]>of(linha));
         io.pausar();
     }
 

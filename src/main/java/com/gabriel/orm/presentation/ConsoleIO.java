@@ -188,6 +188,26 @@ public final class ConsoleIO {
         }
     }
 
+    public Short lerShortOpcional(String prompt, short min, short max) {
+        while (true) {
+            System.out.print(prompt + " (" + min + "-" + max + ")"
+                    + Ansi.aplicar(" (Enter para manter): ", Ansi.GRAY));
+            String entrada = lerLinhaBruta().trim();
+            if (entrada.isBlank()) {
+                return null;
+            }
+            try {
+                short valor = Short.parseShort(entrada);
+                if (valor >= min && valor <= max) {
+                    return valor;
+                }
+                erro("Informe um valor entre " + min + " e " + max + ".");
+            } catch (NumberFormatException e) {
+                erro("Digite um número inteiro válido ou pressione Enter.");
+            }
+        }
+    }
+
     public BigDecimal lerBigDecimal(String prompt) {
         while (true) {
             System.out.print(prompt + Ansi.aplicar(" (ex.: 42.50): ", Ansi.GRAY));
