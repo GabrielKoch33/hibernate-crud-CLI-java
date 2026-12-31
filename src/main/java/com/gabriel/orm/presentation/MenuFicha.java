@@ -10,10 +10,12 @@ public class MenuFicha {
 
     private final ConsoleIO io;
     private final SessaoUsuario sessao;
+    private final MenuExerciciosFicha menuExerciciosFicha;
 
     public MenuFicha(ConsoleIO io, SessaoUsuario sessao) {
         this.io = io;
         this.sessao = sessao;
+        this.menuExerciciosFicha = new MenuExerciciosFicha(io, sessao);
     }
 
     public void exibir() {
@@ -27,29 +29,25 @@ public class MenuFicha {
             io.exibirOpcao(3, "Cadastrar nova ficha");
             io.exibirOpcao(4, "Alterar ficha atual");
             io.exibirOpcao(5, "Excluir ficha");
-
-            io.exibirSecao("Exercícios da ficha");
-            io.exibirOpcao(6, "Vincular exercício à ficha atual");
-            io.exibirOpcao(7, "Desvincular exercício da ficha atual");
+            io.exibirOpcao(6, "Editar exercícios da ficha atual");
 
             io.exibirSecao("Histórico");
-            io.exibirOpcao(8, "Consultar histórico de fichas");
-            io.exibirOpcao(9, "Ver fichas usadas em um período");
+            io.exibirOpcao(7, "Consultar histórico de fichas");
+            io.exibirOpcao(8, "Ver fichas usadas em um período");
 
             System.out.println();
             io.exibirOpcaoSaida(0, "Voltar");
 
-            int opcao = io.lerOpcao(0, 9);
+            int opcao = io.lerOpcao(0, 8);
             switch (opcao) {
                 case 1 -> verMinhasFichas();
                 case 2 -> verFichaAtual();
                 case 3 -> cadastrarFicha();
                 case 4 -> alterarFichaAtual();
                 case 5 -> excluirFicha();
-                case 6 -> vincularExercicio();
-                case 7 -> desvincularExercicio();
-                case 8 -> consultarHistorico();
-                case 9 -> verFichasNoPeriodo();
+                case 6 -> menuExerciciosFicha.exibir();
+                case 7 -> consultarHistorico();
+                case 8 -> verFichasNoPeriodo();
                 case 0 -> {
                     return;
                 }
@@ -66,15 +64,7 @@ public class MenuFicha {
     }
 
     private void verFichaAtual() {
-        io.limparTela();
-        io.exibirCabecalho("FICHA ATUAL", "Exercícios organizados por treino e ordem");
-
-        // TODO: carregar ficha ativa e exercícios via FichaService e exibir resumo (divisão, frequência, data início)
-        String[] cabecalhos = {"ID Vínc.", "Treino", "Ordem", "Exercício", "Músculo", "Séries", "Reps", "Descanso (s)"};
-        TabelaPaginada.exibir(io, cabecalhos, List.of());
-
-        io.aviso("Consulta ainda não conectada ao FichaService.");
-        io.pausar();
+        menuExerciciosFicha.listar();
     }
 
     private void cadastrarFicha() {
@@ -113,40 +103,6 @@ public class MenuFicha {
 
         // TODO: excluir ficha via FichaService (tratar erro caso haja histórico ou treinos vinculados)
         io.naoImplementado("Excluir ficha #" + fichaId, "FichaService");
-    }
-
-    private void vincularExercicio() {
-        io.limparTela();
-        io.exibirCabecalho("VINCULAR EXERCÍCIO À FICHA ATUAL");
-
-        Long exercicioId = io.lerLong("ID do exercício");
-        String treino = io.lerTextoObrigatorio("Identificador do treino (ex.: A, B, C)").toUpperCase();
-        short ordem = io.lerShort("Ordem do exercício", (short) 1, (short) 99);
-        short series = io.lerShort("Séries", (short) 1, (short) 50);
-        short repeticoes = io.lerShort("Repetições", (short) 1, (short) 200);
-        short descanso = io.lerShort("Tempo de descanso (segundos)", (short) 0, (short) 900);
-
-        // TODO: vincular exercício à ficha ativa do aluno via FichaService
-        io.naoImplementado(
-                "Vincular exercício #" + exercicioId + " (treino " + treino + ", ordem " + ordem
-                        + ", " + series + "x" + repeticoes + ", descanso " + descanso + "s)",
-                "FichaService"
-        );
-    }
-
-    private void desvincularExercicio() {
-        io.limparTela();
-        io.exibirCabecalho("DESVINCULAR EXERCÍCIO DA FICHA ATUAL");
-
-        Long vinculoId = io.lerLong("ID do vínculo (ficha_exercicio)");
-        if (!io.confirmar("Confirma remover o vínculo #" + vinculoId + " da ficha atual?")) {
-            io.info("Operação cancelada.");
-            io.pausar();
-            return;
-        }
-
-        // TODO: remover FichaExercicio da ficha ativa via FichaService
-        io.naoImplementado("Desvincular exercício (vínculo #" + vinculoId + ")", "FichaService");
     }
 
     private void consultarHistorico() {
