@@ -1,26 +1,13 @@
 package com.gabriel.orm;
 
-import jakarta.persistence.EntityManager;
-
+import com.gabriel.orm.presentation.MenuAcesso;
 
 public class Main {
     public static void main(String[] args) {
-        EntityManager emMain = null;
-        try{
-            emMain = EntityManagerUtil.getEntityManager();
-            EntityManagerUtil.startTransaction(emMain);
-
-            // faz algo bem sql e bem maneiro
-
-            EntityManagerUtil.commitTransaction(emMain);
+        try {
+            new MenuAcesso().exibir();
+        } finally {
+            EntityManagerUtil.closeEntityManagerFactory();
         }
-        catch (Exception e) {
-            EntityManagerUtil.rollbackTransaction(emMain);
-            e.printStackTrace();
-        }
-        finally {
-            EntityManagerUtil.closeEntityManager(emMain);
-        }
-        EntityManagerUtil.closeEntityManagerFactory();
     }
 }
