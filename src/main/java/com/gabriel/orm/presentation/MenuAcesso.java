@@ -1,5 +1,10 @@
 package com.gabriel.orm.presentation;
 
+import com.gabriel.orm.models.Aluno;
+import com.gabriel.orm.service.AlunoService;
+
+import javax.swing.text.html.Option;
+import java.util.Optional;
 import java.util.Scanner;
 
 /**
@@ -10,6 +15,7 @@ public class MenuAcesso {
     private final ConsoleIO io;
     private final SessaoUsuario sessao;
     private final MenuPrincipal menuPrincipal;
+    private final AlunoService alunoService;
 
     public MenuAcesso() {
         this(
@@ -22,6 +28,8 @@ public class MenuAcesso {
         this.io = io;
         this.sessao = sessao;
         this.menuPrincipal = new MenuPrincipal(io, sessao);
+        this.alunoService = new AlunoService();
+
     }
 
     public void exibir() {
@@ -54,7 +62,8 @@ public class MenuAcesso {
         String senha = io.lerTextoObrigatorio("Senha");
 
         // TODO: autenticar via AlunoService (email, senha) e chamar sessao.iniciar(alunoAutenticado)
-        io.naoImplementado("Logar aluno (" + email + ")", "AlunoService");
+        Optional<Aluno> aluno = Optional.ofNullable(alunoService.realizarLogin(email, senha));
+
 
         if (sessao.estaLogado()) {
             menuPrincipal.exibir();
